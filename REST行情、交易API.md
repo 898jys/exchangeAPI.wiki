@@ -19,7 +19,7 @@
 ### <a id="get-order" class="anchor" href="#get-order" aria-hidden="true"></a> /api/order 委托下单
 例：
 
-```https://898.io/exchangeApi/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串```
+```https://898.io/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串```
 
 请求参数：
 
@@ -45,7 +45,7 @@ orderNo|true |String| 订单编号 | |
 ```
 //# Request
 GET 
-https://898.io/exchangeApi/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串
+https://898.io/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串
 
 //# Response
 {
@@ -62,7 +62,7 @@ https://898.io/exchangeApi/api/order?accesskey=youraccesskey&price=0.08512158&am
 例：
 
 ```
-https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
+https://898.io/api/cancelOrder?accesskey=youraccesskey&orderNo
 =1031802725777063942&method=cancelOrder&symbol=BTC_ETH&sign=请求加密签名串
 ```
 
@@ -87,7 +87,7 @@ sign|true |String| 请求加密签名串 | |
 ```
 //# Request
 GET 
-https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
+https://898.io/api/cancelOrder?accesskey=youraccesskey&orderNo
 =1031802725777063942&method=cancelOrder&symbol=BTC_ETH&sign=请求加密签名串
 
 //# Response
@@ -102,7 +102,7 @@ https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
 例：
 
 ```
-https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
+https://898.io/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
 ```
 
 请求参数：
@@ -132,7 +132,7 @@ tradedNumber|true |BigDecimal| 已撮合数量 | |
 
 ```
 //# Request
-https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
+https://898.io/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
 //# Response
 {
   "code": "100200",
@@ -156,7 +156,7 @@ https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=
 例：
 
 ```
-https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
+https://898.io/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
 ```
 
 请求参数：
@@ -187,7 +187,7 @@ tradedNumber|true |BigDecimal| 已撮合数量 | |
 
 ```
 //# Request
-https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
+https://898.io/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
 
 //# Response
 
@@ -232,7 +232,7 @@ https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_E
 例：
 
 ```
-https://898.io/exchangeApi/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getHisOrderList&sign=请求加密签名串
+https://898.io/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getHisOrderList&sign=请求加密签名串
 ```
 
 请求参数：
@@ -263,13 +263,13 @@ tradedNumber|true |BigDecimal| 已撮合数量 | |
 
 ```
 //# Request
-https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
+https://898.io/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
 
 //# Response
 
 //# Request
 GET
-https://898.io/exchangeApi/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getHisOrderList&sign=请求加密签名串
+https://898.io/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getHisOrderList&sign=请求加密签名串
 
 {
   "code": "100200",
