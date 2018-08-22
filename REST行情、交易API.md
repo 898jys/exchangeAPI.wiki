@@ -344,3 +344,10 @@ https://898.io/exchangeApi/api/getHisOrderList?accesskey=youraccesskey&symbol=BT
 		log.error("获取交易json异常", e);
 	}
 ```
+### 访问限制
+
+```
+1.单个IP限制每分钟1000次访问，超过1000次将被锁定1小时，一小时后自动解锁。
+
+2.单个用户限制每秒钟30次访问，一秒钟内30次以上的请求，将会视作无效。
+```
