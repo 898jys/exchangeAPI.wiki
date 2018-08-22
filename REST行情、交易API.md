@@ -1,12 +1,11 @@
 适用于 898.ioPro站
-* REST API 简介
-* 签名认证(重要，请仔细阅读)
-* 请求说明(一定要看)
-* API Reference
 
-symbol 规则： 计价币种+基础币种+。如BTC/USDT，symbol为USDT_BTC；ETH/BTC， symbol为BTC_ETH。以此类推。
 
-sign 规则：每个接口请求都要加上sign签名，[sign说明](#sign-introduce)
+###   symbol 规则： 计价币种+基础币种+。如BTC/USDT，symbol为USDT_BTC；ETH/BTC， symbol为BTC_ETH。以此类推。
+
+###  sign 规则：每个接口请求都要加上sign签名，[sign说明](#sign-introduce)
+
+
 ## 接口列表
 接口数据类型 | 请求方法 | 类型 | 描述 |是否需要验证
 ------------ | ------------- |-------------| ------------- |-------------
@@ -319,10 +318,10 @@ https://898.io/exchangeApi/api/getHisOrderList?accesskey=youraccesskey&symbol=BT
 
 ```
 
-        //SECRETKEY加密前:48939bbc-8d49-402b-b731-adadf2ea9628
- 	//SECRETKEY加密后:6186ec9223b8f8e3fe28b5f5c831427ed99950a6
-	//参数排序后(按字母顺序):accesskey=6d8f62fd-3086-46e3-a0ba-c66a929c24e2&method=getAccountInfo
-	//加密后得到的sign:fa5d8d4e37caa86551b9ac740df2b14c
+        //SECRETKEY加密前:asdfsafasdfasdfasdfasdfa
+ 	//SECRETKEY加密后:c02824f6f81a8d0cc5bc927af9468421fcd2ebef
+	//参数排序后(按字母顺序):accesskey=asdfasdfasdfas&symbol=BTC_ETH&pageNo=1&method=getOrderList
+	//加密后得到的sign:2601292c1d1af9980621a20bd67edbb3
 
 	String ACCESS_KEY = "your_access_key";
 	String SECRET_KEY = "your_secret_key";
