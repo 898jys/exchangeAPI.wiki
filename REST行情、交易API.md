@@ -1,7 +1,7 @@
 适用于 898.ioPro站
 
 
-###   symbol 规则： 计价币种+基础币种+。如BTC/USDT，symbol为USDT_BTC；ETH/BTC， symbol为BTC_ETH。以此类推。
+###   symbol 规则： 计价币种+基础币种。如BTC/USDT，symbol为USDT_BTC；ETH/BTC， symbol为BTC_ETH。以此类推。
 
 ###  sign 规则：每个接口请求都要加上sign签名，[sign说明](#sign-introduce)
 
