@@ -3,3 +3,14 @@
 * 签名认证(重要，请仔细阅读)
 * 请求说明(一定要看)
 * API Reference
+
+symbol 规则： 计价币种+基础币种+。如BTC/USDT，symbol为USDT_BTC；ETH/BTC， symbol为BTC_ETH。以此类推
+
+## 接口列表
+接口数据类型 | 请求方法 | 类型 | 描述 |是否需要验证
+------------ | ------------- |-------------| ------------- |-------------
+交易	 | GET /api/order |GET |委托下单|Y
+交易	 | GET /api/cancelOrder |GET |按orderNo取消委托|Y
+用户订单信息 | GET /api/queryOrderDetail |GET |按orderNo查询委托详情|Y
+用户订单信息 | GET /api/getOrderList|GET |获取当前委托列表|Y
+用户订单信息 | GET /api/getHisOrderList|GET |获取历史委托列表|Y
