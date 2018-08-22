@@ -18,10 +18,31 @@ symbol 规则： 计价币种+基础币种+。如BTC/USDT，symbol为USDT_BTC；
 ## 交易
 ### <a id="get-order" class="anchor" href="#get-order" aria-hidden="true"></a> /api/order 委托下单
 例：
-`https://898.io/exchangeApi/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串`
 
-请求参数
+```https://898.io/exchangeApi/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串```
 
+请求参数：
 
 参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
 ------------ | ------------- |-------------| ------------- |------------- |-------------
+
+响应数据:
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+
+请求响应示例:
+
+```
+//# Request
+GET 
+https://898.io/exchangeApi/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串
+
+//# Response
+{
+  "code": "100200",
+  "data": {
+    "orderNo": "1031802725777063942" 
+  },
+  "msg": "成功"
+}```
