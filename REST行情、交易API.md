@@ -26,6 +26,13 @@ sign 规则：每个接口请求都要加上sign签名，[sign说明](#sign-intr
 
 参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
 ------------ | ------------- |-------------| ------------- |------------- |-------------
+accesskey| true | String | accesskey |  |
+price |true | BigDecimal | 下单价格| |
+amount|true |BigDecimal | 下单数量 | |
+tradeCoinType|true |String | 交易类型 | | BUY:市价买，SELL：市价卖
+symbol|true |String| 交易对 | | BTC_ETH,USDT_BTC,USDT_ETH
+method|true |String| 请求方法名 | |
+sign|true |String| 请求加密签名串 | |
 
 响应数据:
 
