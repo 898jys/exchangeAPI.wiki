@@ -11,10 +11,10 @@ sign 规则：每个接口请求都要加上sign签名，[sign说明](#sign-intr
 接口数据类型 | 请求方法 | 类型 | 描述 |是否需要验证
 ------------ | ------------- |-------------| ------------- |-------------
 交易	 | GET /api/order |GET |[委托下单](#get-order)|Y
-交易	 | GET /api/cancelOrder |GET |按orderNo取消委托|Y
-用户订单信息 | GET /api/queryOrderDetail |GET |按orderNo查询委托详情|Y
-用户订单信息 | GET /api/getOrderList|GET |获取当前委托列表|Y
-用户订单信息 | GET /api/getHisOrderList|GET |获取历史委托列表|Y
+交易	 | GET /api/cancelOrder |GET |[取消委托](#get-cancelOrder)|Y
+用户订单信息 | GET /api/queryOrderDetail |GET |[查询委托详情](#get-queryOrderDetail)|Y
+用户订单信息 | GET /api/getOrderList|GET |[获取当前委托列表](#get-getOrderList)|Y
+用户订单信息 | GET /api/getHisOrderList|GET |[获取历史委托列表](#get-getHisOrderList)|Y
 
 ## 交易
 ### <a id="get-order" class="anchor" href="#get-order" aria-hidden="true"></a> /api/order 委托下单
@@ -38,6 +38,8 @@ sign|true |String| 请求加密签名串 | |
 
 参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
 ------------ | ------------- |-------------| ------------- |------------- |-------------
+orderNo|true |String| 订单编号 | |
+
 
 请求响应示例:
 
@@ -56,6 +58,256 @@ https://898.io/exchangeApi/api/order?accesskey=youraccesskey&price=0.08512158&am
 }
 
 ```
+
+### <a id="get-cancelOrder" class="anchor" href="#get-cancelOrder" aria-hidden="true"></a> /api/order 取消委托
+例：
+
+```
+https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
+=1031802725777063942&method=cancelOrder&symbol=BTC_ETH&sign=请求加密签名串
+```
+
+请求参数：
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+accesskey| true | String | accesskey |  |
+orderNo|true |String | 订单编号 | | 
+symbol|true |String| 交易对 | | BTC_ETH,USDT_BTC,USDT_ETH
+method|true |String| 请求方法名 | |
+sign|true |String| 请求加密签名串 | |
+
+响应数据:
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+
+
+请求响应示例:
+
+```
+//# Request
+GET 
+https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
+=1031802725777063942&method=cancelOrder&symbol=BTC_ETH&sign=请求加密签名串
+
+//# Response
+{
+  "code": "100200",
+  "msg": "成功"
+}
+```
+
+### <a id="get-queryOrderDetail" class="anchor" href="#get-queryOrderDetail" aria-hidden="true"></a> /api/order 获取委托详情
+
+例：
+
+```
+https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
+```
+
+请求参数：
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+accesskey| true | String | accesskey |  |
+orderNo|true |String | 订单编号 | | 
+method|true |String| 请求方法名 | |
+sign|true |String| 请求加密签名串 | |
+
+响应数据:
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+createDate|true |Date| 委托时间 | |
+number|true |BigDecimal| 下单数量 | |
+orderNo|true |String| 订单编号 | |
+orderType|true |String | 交易类型 | | BUY:买，SELL：卖
+price|true |BigDecimal| 下单价格 | |
+status|true |String | 状态 | |
+symbol|true |String| 交易对 | | BTC_ETH,USDT_BTC,USDT_ETH
+tradedMoney|true |BigDecimal| 已撮合金额 | |
+tradedNumber|true |BigDecimal| 已撮合数量 | |
+
+请求响应示例:
+
+```
+//# Request
+https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
+//# Response
+{
+  "code": "100200",
+  "data": {
+    "createDate": 1534840237000,
+    "number": 1.502,
+    "orderNo": "1031820853915430913",
+    "orderType": "BUY",
+    "price": 0.02512158,
+    "status": "CANCEL",
+    "symbol": "BTC_ETH",
+    "tradedMoney": 0,
+    "tradedNumber": 0
+  },
+  "msg": "成功"
+}
+```
+
+### <a id="get-getOrderList" class="anchor" href="#get-getOrderList" aria-hidden="true"></a> /api/order 获取当前委托列表（一页10条数据）
+
+例：
+
+```
+https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
+```
+
+请求参数：
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+accesskey| true | String | accesskey |  |
+orderNo|true |String | 订单编号 | | 
+pageNo|true |int | 页数 | | 
+method|true |String| 请求方法名 | |
+sign|true |String| 请求加密签名串 | |
+
+响应数据:
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+createDate|true |Date| 委托时间 | |
+number|true |BigDecimal| 下单数量 | |
+orderNo|true |String| 订单编号 | |
+orderType|true |String | 交易类型 | | BUY:买，SELL：卖
+price|true |BigDecimal| 下单价格 | |
+status|true |String | 状态 | |
+symbol|true |String| 交易对 | | BTC_ETH,USDT_BTC,USDT_ETH
+tradedMoney|true |BigDecimal| 已撮合金额 | |
+tradedNumber|true |BigDecimal| 已撮合数量 | |
+
+请求响应示例:
+
+```
+//# Request
+https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
+
+//# Response
+
+{
+  "code": "100200",
+  "data": {
+    "list": [
+      {
+        "createDate": 1534487753000,
+        "number": 200,
+        "orderNo": "1030342429790093313",
+        "orderType": "SELL",
+        "price": 0.080155,
+        "status": "PROCESSING",
+        "symbol": "BTC_ETH",
+        "tradedMoney": 11.26225843,
+        "tradedNumber": 140.506
+      },
+      {
+        "createDate": 1534402115000,
+        "number": 19.4339,
+        "orderNo": "1029983239914655747",
+        "orderType": "BUY",
+        "price": 0.045014,
+        "status": "PROCESSING",
+        "symbol": "BTC_ETH",
+        "tradedMoney": 0,
+        "tradedNumber": 0
+      }···
+    ],
+    "pageNo": 1,
+    "pageNum": 2,
+    "pageSize": 10,
+    "total": 20
+  },
+  "msg": "成功"
+}
+```
+
+### <a id="get-getHisOrderList" class="anchor" href="#get-getHisOrderList" aria-hidden="true"></a> /api/order 获取历史委托列表（一页10条数据）
+
+例：
+
+```
+https://898.io/exchangeApi/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getHisOrderList&sign=请求加密签名串
+```
+
+请求参数：
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+accesskey| true | String | accesskey |  |
+orderNo|true |String | 订单编号 | | 
+pageNo|true |int | 页数 | | 
+method|true |String| 请求方法名 | |
+sign|true |String| 请求加密签名串 | |
+
+响应数据:
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+createDate|true |Date| 委托时间 | |
+number|true |BigDecimal| 下单数量 | |
+orderNo|true |String| 订单编号 | |
+orderType|true |String | 交易类型 | | BUY:买，SELL：卖
+price|true |BigDecimal| 下单价格 | |
+status|true |String | 状态 | |
+symbol|true |String| 交易对 | | BTC_ETH,USDT_BTC,USDT_ETH
+tradedMoney|true |BigDecimal| 已撮合金额 | |
+tradedNumber|true |BigDecimal| 已撮合数量 | |
+
+请求响应示例:
+
+```
+//# Request
+https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
+
+//# Response
+
+//# Request
+GET
+https://898.io/exchangeApi/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getHisOrderList&sign=请求加密签名串
+
+{
+  "code": "100200",
+  "data": {
+    "list": [
+      {
+        "createDate": 1534840237000,
+        "number": 1.502,
+        "orderNo": "1031820853915430913",
+        "orderType": "BUY",
+        "price": 0.02512158,
+        "status": "CANCEL",
+        "symbol": "BTC_ETH",
+        "tradedMoney": 0,
+        "tradedNumber": 0
+      },
+      {
+        "createDate": 1534840143000,
+        "number": 1.502,
+        "orderNo": "1031820461945139201",
+        "orderType": "BUY",
+        "price": 2.08512158,
+        "status": "SUCCESS",
+        "symbol": "BTC_ETH",
+        "tradedMoney": 0.12039281,
+        "tradedNumber": 1.502
+      }····
+    ],
+    "pageNo": 1,
+    "pageNum": 4,
+    "pageSize": 10,
+    "total": 40
+  },
+  "msg": "成功"
+}
+```
+
 
 ## <a id="sign-introduce" class="anchor" href="#sign-introduce" aria-hidden="true"></a>sign说明
 
