@@ -1,4 +1,4 @@
-适用于 898.ioPro站
+适用于 898.io站
 
 
 ###   symbol 规则： 计价币种+基础币种。如BTC/USDT，symbol为USDT_BTC；ETH/BTC， symbol为BTC_ETH。以此类推。
