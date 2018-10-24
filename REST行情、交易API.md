@@ -14,6 +14,7 @@
 用户订单信息 | GET /api/queryOrderDetail |GET |[查询委托详情](#get-queryOrderDetail)|Y
 用户订单信息 | GET /api/getOrderList|GET |[获取当前委托列表](#get-getOrderList)|Y
 用户订单信息 | GET /api/getHisOrderList|GET |[获取历史委托列表](#get-getHisOrderList)|Y
+行情 | GET /trade/kline|GET |[K线](#get-kline)|N
 
 ## 交易
 ### <a id="get-order" class="anchor" href="#get-order" aria-hidden="true"></a> /api/order 委托下单
@@ -305,6 +306,46 @@ https://898.io/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo
   },
   "msg": "成功"
 }
+```
+
+## 行情
+### <a id="get-kline" class="anchor" href="#get-kline" aria-hidden="true"></a> /trade/kline K线
+例：
+
+```
+https://898.io/trade/kline?symbol=USDT_BTC&kline=1m
+```
+请求参数：
+
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+symbol|true |String| 交易对 | | 
+kline|true |String| K线类型 | |1m,5m,15m,30m,1h,1d
+
+响应数据:
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+amount|true |String| 交易量 | |
+open|true |String| 开盘价 | |
+close|true |String| 收盘价 | |
+lowPrice|true |String| 最低价 | |
+maxPrice|true |String| 最高价 | |
+klineType|true |String| K线类型 | |1m,5m,15m,30m,1h,1d
+symbol|true |String| 交易对 | |
+time|true |String| 时间戳 | |
+
+
+请求响应示例:
+
+```
+//# Request
+GET 
+https://898.io/trade/kline?symbol=USDT_BTC&kline=5m
+//# Response
+[{"amount":126.65481050000000000000,"close":6575.57000000000000000000,"dateTime":"2018-10-24 11:35:00","klineType":"MIN5","lowPrice":6575.57000000000000000000,"maxPrice":6578.05000000000000000000,"open":6576.86000000000000000000,"symbol":"USDT_BTC","time":1540352100},{"amount":11.33250000000000000000,"close":6573.17000000000000000000,"dateTime":"2018-10-24 04:10:00","klineType":"MIN5","lowPrice":6572.44000000000000000000,"maxPrice":6574.61000000000000000000,"open":6574.61000000000000000000,"symbol":"USDT_BTC","time":1540325400}]
+
 ```
 
 
