@@ -9,11 +9,12 @@
 ## 接口列表
 接口数据类型 | 请求方法 | 类型 | 描述 |是否需要验证
 ------------ | ------------- |-------------| ------------- |-------------
-交易	 | GET /api/order |GET |[委托下单](#get-order)|Y
-交易	 | GET /api/cancelOrder |GET |[取消委托](#get-cancelOrder)|Y
-用户订单信息 | GET /api/queryOrderDetail |GET |[查询委托详情](#get-queryOrderDetail)|Y
-用户订单信息 | GET /api/getOrderList|GET |[获取当前委托列表](#get-getOrderList)|Y
-用户订单信息 | GET /api/getHisOrderList|GET |[获取历史委托列表](#get-getHisOrderList)|Y
+交易	 | GET /exchangeApi/api/order |GET |[委托下单](#get-order)|Y
+交易	 | GET /exchangeApi/api/cancelOrder |GET |[取消委托](#get-cancelOrder)|Y
+用户订单信息 | GET /exchangeApi/api/queryOrderDetail |GET |[查询委托详情](#get-queryOrderDetail)|Y
+用户订单信息 | GET /exchangeApi/api/getOrderList|GET |[获取当前委托列表](#get-getOrderList)|Y
+用户订单信息 | GET /exchangeApi/api/getHisOrderList|GET |[获取历史委托列表](#get-getHisOrderList)|Y
+用户订单信息 | GET /exchangeApi/api/finance |GET |[用户持仓](#get-finance)|Y
 行情 | GET /trade/kline|GET |[K线](#get-kline)|N
 行情 | GET /trade/trade|GET |[市场深度](#get-trade)|N
 
@@ -21,7 +22,7 @@
 ### <a id="get-order" class="anchor" href="#get-order" aria-hidden="true"></a> /api/order 委托下单
 例：
 
-```https://898.io/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串```
+```https://898.io/exchangeApi/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串```
 
 请求参数：
 
@@ -47,7 +48,7 @@ orderNo|true |String| 订单编号 | |
 ```
 //# Request
 GET 
-https://898.io/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串
+https://898.io/exchangeApi/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&tradeCoinType=BUY&symbol=BTC_ETH&method=order&sign=请求加密签名串
 
 //# Response
 {
@@ -64,7 +65,7 @@ https://898.io/api/order?accesskey=youraccesskey&price=0.08512158&amount=1.502&t
 例：
 
 ```
-https://898.io/api/cancelOrder?accesskey=youraccesskey&orderNo
+https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
 =1031802725777063942&method=cancelOrder&symbol=BTC_ETH&sign=请求加密签名串
 ```
 
@@ -89,7 +90,7 @@ sign|true |String| 请求加密签名串 | |
 ```
 //# Request
 GET 
-https://898.io/api/cancelOrder?accesskey=youraccesskey&orderNo
+https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
 =1031802725777063942&method=cancelOrder&symbol=BTC_ETH&sign=请求加密签名串
 
 //# Response
@@ -104,7 +105,7 @@ https://898.io/api/cancelOrder?accesskey=youraccesskey&orderNo
 例：
 
 ```
-https://898.io/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
+https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
 ```
 
 请求参数：
@@ -134,7 +135,7 @@ tradedNumber|true |BigDecimal| 已撮合数量 | |
 
 ```
 //# Request
-https://898.io/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
+https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
 //# Response
 {
   "code": "100200",
@@ -158,7 +159,7 @@ https://898.io/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo
 例：
 
 ```
-https://898.io/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
+https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
 ```
 
 请求参数：
@@ -189,7 +190,7 @@ tradedNumber|true |BigDecimal| 已撮合数量 | |
 
 ```
 //# Request
-https://898.io/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
+https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
 
 //# Response
 
@@ -234,7 +235,7 @@ https://898.io/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&
 例：
 
 ```
-https://898.io/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getHisOrderList&sign=请求加密签名串
+https://898.io/exchangeApi/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getHisOrderList&sign=请求加密签名串
 ```
 
 请求参数：
@@ -265,13 +266,13 @@ tradedNumber|true |BigDecimal| 已撮合数量 | |
 
 ```
 //# Request
-https://898.io/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
+https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getOrderList&sign=请求加密签名串
 
 //# Response
 
 //# Request
 GET
-https://898.io/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getHisOrderList&sign=请求加密签名串
+https://898.io/exchangeApi/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo=1&method=getHisOrderList&sign=请求加密签名串
 
 {
   "code": "100200",
@@ -307,6 +308,84 @@ https://898.io/api/getHisOrderList?accesskey=youraccesskey&symbol=BTC_ETH&pageNo
   },
   "msg": "成功"
 }
+
+
+```
+
+### <a id="get-finance" class="anchor" href="#get-finance" aria-hidden="true"></a> /api/finance 用户持仓
+例：
+
+```
+https://898.io/exchangeApi/api/finance?accesskey=youraccesskey&method=finance&sign=请求加密签名串
+```
+
+请求参数：
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+accesskey| true | String | accesskey |  |
+method|true |String| 请求方法名 | |
+sign|true |String| 请求加密签名串 | |
+
+响应数据:
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+accountKind|true |String| 账户类型| |
+accountNo|true |String| 账户编号 | |
+amountAvailable|true |BigDecimal| 可用金额 | |
+amountLoan|true |BigDecimal| 借贷金额 | | 
+amountLock|true |BigDecimal| 冻结金额 | |
+assetCode|true |String | 资产代码| |
+uid|true |int| 用户id | | 
+updateDate|true |long|更新时间| | 
+version|true |int|版本号| |
+
+请求响应示例:
+
+```
+//# Request
+https://898.io/exchangeApi/api/finance?accesskey=youraccesskey&method=finance&sign=请求加密签名串
+
+//# Response
+
+//# Request
+GET
+https://898.io/exchangeApi/api/finance?accesskey=youraccesskey&method=finance&sign=请求加密签名串
+
+{
+    "code": "100200",
+    "data": [
+        {
+            "accountKind": "MASTER",
+            "accountNo": "1052745859401654272",
+            "amountAvailable": 999979110.916033829284317,
+            "amountLoan": 0,
+            "amountLock": 690.4799518313,
+            "assetCode": "BTC",
+            "brokerId": 10003,
+            "id": 3437,
+            "uid": 100042,
+            "updateDate": 1539829325000,
+            "version": 25177
+        },
+        {
+            "accountKind": "MASTER",
+            "accountNo": "1052745859355516929",
+            "amountAvailable": 952377369.7145838844,
+            "amountLoan": 0,
+            "amountLock": 47603065.6264138,
+            "assetCode": "ETH",
+            "brokerId": 10003,
+            "id": 3436,
+            "uid": 100042,
+            "updateDate": 1539829321000,
+            "version": 24818
+        }
+    ],
+    "msg": "Success"
+}
+
 ```
 
 ## 行情
