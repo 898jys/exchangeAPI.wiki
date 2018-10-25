@@ -124,7 +124,7 @@ sign|true |String| 请求加密签名串 | |
 createDate|true |Date| 委托时间 | |
 number|true |BigDecimal| 下单数量 | |
 orderNo|true |String| 订单编号 | |
-orderType|true |String | 交易类型 | | BUY:买，SELL：卖
+orderType|true |String | 交易类型 | | BUY:限价买，SELL：限价卖
 price|true |BigDecimal| 下单价格 | |
 status|true |String | 状态 | |
 symbol|true |String| 交易对 | | BTC_ETH,USDT_BTC,USDT_ETH
