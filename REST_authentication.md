@@ -25,7 +25,7 @@
 
         //SECRETKEY加密前:asdfsafasdfasdfasdfasdfa
  	//SECRETKEY加密后:c02824f6f81a8d0cc5bc927af9468421fcd2ebef
-	//参数排序后(按字母顺序):accesskey=asdfasdfasdfas&symbol=BTC_ETH&pageNo=1&method=getOrderList
+	//参数排序后(按字母顺序):accesskey=asdfasdfasdfas&method=getOrderList&pageNo=1&reqTime=1540447653888&symbol=BTC_ETH
 	//加密后得到的sign:2601292c1d1af9980621a20bd67edbb3
 
 	String ACCESS_KEY = "your_access_key";
