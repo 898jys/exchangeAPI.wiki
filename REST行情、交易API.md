@@ -31,7 +31,7 @@
 accesskey| true | String | accesskey |  |
 price |true | BigDecimal | 下单价格| |
 amount|true |BigDecimal | 下单数量 | |
-tradeCoinType|true |String | 交易类型 | | BUY:买，SELL：卖
+tradeCoinType|true |String | 交易类型 | | BUY:限价买，SELL：限价卖
 symbol|true |String| 交易对 | | BTC_ETH,USDT_BTC,USDT_ETH
 method|true |String| 请求方法名 | |
 sign|true |String| 请求加密签名串 | |
