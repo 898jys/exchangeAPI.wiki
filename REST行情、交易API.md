@@ -154,7 +154,7 @@ https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=
 }
 ```
 
-### <a id="get-getOrderList" class="anchor" href="#get-getOrderList" aria-hidden="true"></a> /api/order 获取当前委托列表（一页10条数据）
+### <a id="get-getOrderList" class="anchor" href="#get-getOrderList" aria-hidden="true"></a> /api/getOrderList 获取当前委托列表（一页10条数据）
 
 例：
 
@@ -243,7 +243,7 @@ https://898.io/exchangeApi/api/getHisOrderList?accesskey=youraccesskey&symbol=BT
 参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
 ------------ | ------------- |-------------| ------------- |------------- |-------------
 accesskey| true | String | accesskey |  |
-orderNo|true |String | 订单编号 | | 
+symbol|true|String|交易对| |
 pageNo|true |int | 页数 | | 
 method|true |String| 请求方法名 | |
 sign|true |String| 请求加密签名串 | |
