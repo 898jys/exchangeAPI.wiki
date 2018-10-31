@@ -101,7 +101,7 @@ https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
 }
 ```
 
-### <a id="get-cancelAll" class="anchor" href="#cancelAll" aria-hidden="true"></a> /api/cancelAll 取消所有委托
+### <a id="cancelAll" class="anchor" href="#cancelAll" aria-hidden="true"></a> /api/cancelAll 取消所有委托
 例：
 
 ```
