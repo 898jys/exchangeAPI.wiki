@@ -167,7 +167,7 @@ https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_E
 参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
 ------------ | ------------- |-------------| ------------- |------------- |-------------
 accesskey| true | String | accesskey |  |
-orderNo|true |String | 订单编号 | | 
+symbol|true|String|交易对| |
 pageNo|true |int | 页数 | | 
 method|true |String| 请求方法名 | |
 sign|true |String| 请求加密签名串 | |
