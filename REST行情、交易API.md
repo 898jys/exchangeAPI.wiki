@@ -11,6 +11,7 @@
 ------------ | ------------- |-------------| ------------- |-------------
 交易	 | GET /exchangeApi/api/order |GET |[委托下单](#get-order)|Y
 交易	 | GET /exchangeApi/api/cancelOrder |GET |[取消委托](#get-cancelOrder)|Y
+交易	 | GET /exchangeApi/api/cancelAll|GET |[取消所有委托](#get-cancelAll)|Y
 用户订单信息 | GET /exchangeApi/api/queryOrderDetail |GET |[查询委托详情](#get-queryOrderDetail)|Y
 用户订单信息 | GET /exchangeApi/api/getOrderList|GET |[获取当前委托列表](#get-getOrderList)|Y
 用户订单信息 | GET /exchangeApi/api/getHisOrderList|GET |[获取历史委托列表](#get-getHisOrderList)|Y
@@ -98,6 +99,40 @@ https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
   "code": "100200",
   "msg": "成功"
 }
+```
+
+### <a id="get-cancelAll" class="anchor" href="#get-cancelAll" aria-hidden="true"></a> /api/cancelAll 取消所有委托
+例：
+
+```
+https://898.io/exchangeApi/api/cancelAll?accesskey=youraccesskey&orderNo
+=1031802725777063942&method=cancelOrder&symbol=BTC_ETH&sign=请求加密签名串
+```
+
+请求参数：
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+accesskey| true | String | accesskey |  |
+symbol|true |String| 交易对 | | BTC_ETH,USDT_BTC,USDT_ETH
+method|true |String| 请求方法名 | |
+sign|true |String| 请求加密签名串 | |
+
+响应数据:
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+
+
+请求响应示例:
+
+```
+//# Request
+GET 
+https://898.io/exchangeApi/api/cancelAll?accesskey=youraccesskey&method=cancelAll&symbol=BTC_ETH&sign=请求加密签名串
+
+//# Response
+{"code":"100200","data":[{"orderNo":"1054293638162817030","code":"100200"},{"orderNo":"1054293617505869831","code":"100200"},{"orderNo":"1054293617417789447","code":"100200"},{"orderNo":"1054293617325514754","code":"100200"},{"orderNo":"1054293617216462855","code":"100200"},{"orderNo":"1054293001433915398","code":"100200"},{"orderNo":"1054293001312280579","code":"100200"}],"msg":"成功"}
 ```
 
 ### <a id="get-queryOrderDetail" class="anchor" href="#get-queryOrderDetail" aria-hidden="true"></a> /api/order 获取委托详情
