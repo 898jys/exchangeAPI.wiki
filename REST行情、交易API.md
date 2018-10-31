@@ -11,7 +11,7 @@
 ------------ | ------------- |-------------| ------------- |-------------
 交易	 | GET /exchangeApi/api/order |GET |[委托下单](#get-order)|Y
 交易	 | GET /exchangeApi/api/cancelOrder |GET |[取消委托](#get-cancelOrder)|Y
-交易	 | GET /exchangeApi/api/cancelAll|GET |[取消所有委托](#get-cancelAll)|Y
+交易	 | GET /exchangeApi/api/cancelAll|GET |[取消所有委托](#cancelAll)|Y
 用户订单信息 | GET /exchangeApi/api/queryOrderDetail |GET |[查询委托详情](#get-queryOrderDetail)|Y
 用户订单信息 | GET /exchangeApi/api/getOrderList|GET |[获取当前委托列表](#get-getOrderList)|Y
 用户订单信息 | GET /exchangeApi/api/getHisOrderList|GET |[获取历史委托列表](#get-getHisOrderList)|Y
@@ -101,7 +101,7 @@ https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
 }
 ```
 
-### <a id="get-cancelAll" class="anchor" href="#get-cancelAll" aria-hidden="true"></a> /api/cancelAll 取消所有委托
+### <a id="get-cancelAll" class="anchor" href="#cancelAll" aria-hidden="true"></a> /api/cancelAll 取消所有委托
 例：
 
 ```
