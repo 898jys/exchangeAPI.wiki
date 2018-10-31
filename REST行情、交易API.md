@@ -105,8 +105,7 @@ https://898.io/exchangeApi/api/cancelOrder?accesskey=youraccesskey&orderNo
 例：
 
 ```
-https://898.io/exchangeApi/api/cancelAll?accesskey=youraccesskey&orderNo
-=1031802725777063942&method=cancelOrder&symbol=BTC_ETH&sign=请求加密签名串
+https://898.io/exchangeApi/api/cancelAll?accesskey=youraccesskey&method=cancelOrder&symbol=BTC_ETH&sign=请求加密签名串
 ```
 
 请求参数：
