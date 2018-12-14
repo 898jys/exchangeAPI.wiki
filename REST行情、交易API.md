@@ -498,8 +498,8 @@ https://898.io/trade/trade?symbol=USDT_ENE
 
 ```
 
-## 行情-成交价
-### <a id="get-trade" class="anchor" href="#get-trade" aria-hidden="true"></a> /trade/trade 成交价
+## 成交价
+### <a id="get-tradeNewInfo" class="anchor" href="#get-tradeNewInfo" aria-hidden="true"></a> /trade/info 成交价
 例：
 
 ```
@@ -520,7 +520,10 @@ symbol|true |String| 交易对 | |
 24low|true |String| 24小时内最低价 | |
 24Total|true |String| 24小时成交量 | |
 order|true |List| 最新成交列表 | |
-
+  time|true |Date| 时间戳 | |
+  type|true |String| 类型 | |
+  num|true |Double| 成交数量 | |
+  price|true |Double| 成交价 | |
 请求响应示例:
 
 ```
