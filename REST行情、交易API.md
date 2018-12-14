@@ -460,7 +460,9 @@ https://898.io/trade/kline?symbol=USDT_BTC&kline=5m
 //# Response
 [{"amount":126.65481050000000000000,"close":6575.57000000000000000000,"dateTime":"2018-10-24 11:35:00","klineType":"MIN5","lowPrice":6575.57000000000000000000,"maxPrice":6578.05000000000000000000,"open":6576.86000000000000000000,"symbol":"USDT_BTC","time":1540352100},{"amount":11.33250000000000000000,"close":6573.17000000000000000000,"dateTime":"2018-10-24 04:10:00","klineType":"MIN5","lowPrice":6572.44000000000000000000,"maxPrice":6574.61000000000000000000,"open":6574.61000000000000000000,"symbol":"USDT_BTC","time":1540325400}]
 
+```
 
+## 市场深度
 ### <a id="get-trade" class="anchor" href="#get-trade" aria-hidden="true"></a> /trade/trade 市场深度
 例：
 
