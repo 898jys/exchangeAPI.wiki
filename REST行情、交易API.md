@@ -18,6 +18,7 @@
 用户订单信息 | GET /exchangeApi/api/finance |GET |[用户持仓](#get-finance)|Y
 行情 | GET /trade/kline|GET |[K线](#get-kline)|N
 行情 | GET /trade/trade|GET |[市场深度](#get-trade)|N
+行情 | GET /trade/info |GET |[最新成交价](#get-tradeNewInfo)|N
 
 ## 交易
 ### <a id="get-order" class="anchor" href="#get-order" aria-hidden="true"></a> /api/order 委托下单
@@ -494,6 +495,65 @@ https://898.io/trade/trade?symbol=USDT_ENE
 //# Response
 
 {"sell":[[1,1],[1.1,4],[1.3,5]],"buy":[[0.922,2],[0.91,3]]}
+
+```
+
+## 行情-成交价
+### <a id="get-trade" class="anchor" href="#get-trade" aria-hidden="true"></a> /trade/trade 成交价
+例：
+
+```
+https://898.io/trade/info?symbol=USDT_BTC
+```
+请求参数：
+
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+symbol|true |String| 交易对 | | 
+
+响应数据:
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+24high|true |String| 24小时内最高价 | |
+24low|true |String| 24小时内最低价 | |
+24Total|true |String| 24小时成交量 | |
+order|true |List| 最新成交列表 | |
+
+请求响应示例:
+
+```
+//# Request
+GET 
+https://898.io/trade/info?symbol=USDT_BTC
+//# Response
+
+{
+  "24high": "3432.17000000000000000000",
+  "24low": "3251.04000000000000000000",
+  "24Total": "102.71282306000000000000",
+  "order": [
+    {
+      "time": "1544757426",
+      "type": "BUY",
+      "num": 0.448,
+      "price": 3285.81
+    },
+    {
+      "time": "1544757371",
+      "type": "SELL",
+      "num": 0.009,
+      "price": 3284.31
+    },
+    {
+      "time": "1544757246",
+      "type": "SELL",
+      "num": 0.1047,
+      "price": 3282.2
+    }
+   [
+}
 
 ```
 
