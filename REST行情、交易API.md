@@ -555,7 +555,7 @@ https://898.io/trade/info?symbol=USDT_BTC
       "num": 0.1047,
       "price": 3282.2
     }
-   [
+   ]
 }
 
 ```
