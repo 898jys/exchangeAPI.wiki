@@ -19,6 +19,7 @@
 行情 | GET /trade/kline|GET |[K线](#get-kline)|N
 行情 | GET /trade/trade|GET |[市场深度](#get-trade)|N
 行情 | GET /trade/info |GET |[最新成交价](#get-tradeNewInfo)|N
+行情 | GET /exchangeApi/api/getAllInfo |GET |[所有交易对最新行情](#get-getAllInfo)|N
 
 ## 交易
 ### <a id="get-order" class="anchor" href="#get-order" aria-hidden="true"></a> /api/order 委托下单
