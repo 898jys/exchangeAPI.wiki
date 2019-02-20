@@ -561,6 +561,70 @@ https://898.io/trade/info?symbol=USDT_BTC
 
 ```
 
+## 所有交易对最新行情
+### <a id="get-tradeNewInfo" class="anchor" href="#get-tradeNewInfo" aria-hidden="true"></a> /getAllInfo 所有交易对最新行情
+例：
+
+```
+https://898.io/exchangeApi/api/getAllInfo
+```
+请求参数：
+
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+
+
+响应数据:
+
+参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围
+------------ | ------------- |-------------| ------------- |------------- |-------------
+24high|true |String| 24小时内最高价 | |
+24low|true |String| 24小时内最低价 | |
+24Total|true |String| 24小时成交量 | |
+order|true |List| 最新成交列表 | |
+  time|true |Date| 时间戳 | |
+  type|true |String| 类型 | |
+  num|true |Double| 成交数量 | |
+  price|true |Double| 成交价 | |
+请求响应示例:
+
+```
+//# Request
+GET 
+https://898.io/exchangeApi/api/getAllInfo
+//# Response
+
+{
+  "code": "100200",
+  "data": [
+    {
+      "symbol": "BTC_ETH",
+      "24Total": "0.10000000000000000000",
+      "price": 0.03367,
+      "24Price": "0.03367000000000000000",
+      "num": 0.1,
+      "24high": "0.03367000000000000000",
+      "24low": "0.03367000000000000000",
+      "time": "1550627370",
+      "type": "BUY"
+    },
+    {
+      "symbol": "USDT_BTC",
+      "24Total": "3122.63062909000000000000",
+      "price": 3601.12,
+      "24Price": "3883.92000000000000000000",
+      "num": 0.965,
+      "24high": "4000.00000000000000000000",
+      "24low": "3870.83000000000000000000",
+      "time": "1550475816",
+      "type": "SELL"
+    }
+   ],
+  "msg": "成功"
+}
+
+```
 
 ## <a id="sign-introduce" class="anchor" href="#sign-introduce" aria-hidden="true"></a>sign说明
 
