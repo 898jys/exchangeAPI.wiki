@@ -587,6 +587,7 @@ order|true |List| 最新成交列表 | |
   type|true |String| 类型 | |
   num|true |Double| 成交数量 | |
   price|true |Double| 成交价 | |
+
 请求响应示例:
 
 ```
