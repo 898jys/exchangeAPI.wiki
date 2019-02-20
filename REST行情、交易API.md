@@ -562,7 +562,7 @@ https://898.io/trade/info?symbol=USDT_BTC
 ```
 
 ## 所有交易对最新行情
-### <a id="get-tradeNewInfo" class="anchor" href="#get-tradeNewInfo" aria-hidden="true"></a> /getAllInfo 所有交易对最新行情
+### <a id="get-getAllInfo" class="anchor" href="#get-tradeNewInfo" aria-hidden="true"></a> /getAllInfo 所有交易对最新行情
 例：
 
 ```
