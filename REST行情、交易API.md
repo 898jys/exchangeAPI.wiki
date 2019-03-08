@@ -64,7 +64,7 @@ https://898.io/exchangeApi/api/order?accesskey=youraccesskey&price=0.08512158&am
 
 ```
 
-### <a id="get-cancelOrder" class="anchor" href="#get-cancelOrder" aria-hidden="true"></a> /api/order 取消委托
+### <a id="get-cancelOrder" class="anchor" href="#get-cancelOrder" aria-hidden="true"></a> /api/cancelOrder 取消委托
 例：
 
 ```
