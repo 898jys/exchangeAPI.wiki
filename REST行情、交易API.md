@@ -136,7 +136,7 @@ https://898.io/exchangeApi/api/cancelAll?accesskey=youraccesskey&method=cancelAl
 {"code":"100200","data":[{"orderNo":"1054293638162817030","code":"100200"},{"orderNo":"1054293617505869831","code":"100200"},{"orderNo":"1054293617417789447","code":"100200"},{"orderNo":"1054293617325514754","code":"100200"},{"orderNo":"1054293617216462855","code":"100200"},{"orderNo":"1054293001433915398","code":"100200"},{"orderNo":"1054293001312280579","code":"100200"}],"msg":"成功"}
 ```
 
-### <a id="get-queryOrderDetail" class="anchor" href="#get-queryOrderDetail" aria-hidden="true"></a> /api/order 获取委托详情
+### <a id="get-queryOrderDetail" class="anchor" href="#get-queryOrderDetail" aria-hidden="true"></a> /api/queryOrderDetail 获取委托详情
 
 例：
 
@@ -266,7 +266,7 @@ https://898.io/exchangeApi/api/getOrderList?accesskey=youraccesskey&symbol=BTC_E
 }
 ```
 
-### <a id="get-getHisOrderList" class="anchor" href="#get-getHisOrderList" aria-hidden="true"></a> /api/order 获取历史委托列表（一页10条数据）
+### <a id="get-getHisOrderList" class="anchor" href="#get-getHisOrderList" aria-hidden="true"></a> /api/getHisOrderList 获取历史委托列表（一页10条数据）
 
 例：
 
