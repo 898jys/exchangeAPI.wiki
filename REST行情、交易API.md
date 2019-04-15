@@ -141,7 +141,7 @@ https://898.io/exchangeApi/api/cancelAll?accesskey=youraccesskey&method=cancelAl
 例：
 
 ```
-https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
+https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&symbol=BTC_ETH&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
 ```
 
 请求参数：
@@ -150,6 +150,7 @@ https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=
 ------------ | ------------- |-------------| ------------- |------------- |-------------
 accesskey| true | String | accesskey |  |
 orderNo|true |String | 订单编号 | | 
+symbol|true |String | 交易对 | | 
 method|true |String| 请求方法名 | |
 sign|true |String| 请求加密签名串 | |
 
@@ -171,7 +172,7 @@ tradedNumber|true |BigDecimal| 已撮合数量 | |
 
 ```
 //# Request
-https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
+https://898.io/exchangeApi/api/queryOrderDetail?accesskey=youraccesskey&symbol=BTC_ETH&orderNo=queryOrderNo&method=queryOrderDetail&sign=请求加密签名串
 //# Response
 {
   "code": "100200",
